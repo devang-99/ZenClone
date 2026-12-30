@@ -1,0 +1,108 @@
+.logosSection {
+  padding: 40px 24px 70px;
+  background: #ffffff;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.heading {
+  font-size: 24px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 40px;
+
+  @media (max-width: 768px) {
+    font-size: 20px;
+  }
+}
+
+.orangeText {
+  color: #f7941d;
+}
+
+.marqueeWrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  padding: 10px 0;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 1) 8%,
+    rgba(0, 0, 0, 1) 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 1) 8%,
+    rgba(0, 0, 0, 1) 92%,
+    transparent 100%
+  );
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: scrollMarquee 35s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.marqueeGroup {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 56px;
+  flex-shrink: 0;
+
+  @media (max-width: 768px) {
+    gap: 36px;
+    padding-right: 36px;
+  }
+}
+
+.logoItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 68px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  opacity: 0.85;
+  cursor: pointer;
+
+  &:hover {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+
+  img {
+    max-height: 64px;
+    width: auto;
+    object-fit: contain;
+  }
+}
+
+@keyframes scrollMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+  }
+}

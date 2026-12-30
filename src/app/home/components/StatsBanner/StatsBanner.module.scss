@@ -1,0 +1,146 @@
+.statsSection {
+  position: relative;
+  background-color: #030611;
+  color: #ffffff;
+  padding: 85px 24px 105px;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+}
+
+.bgWrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.earthBg {
+  position: absolute;
+  /* Provides ample bleed so movement doesn't reveal any gaps */
+  inset: -140px -20px -60px -20px;
+  background-image: url('/assets/stats_earth_bg.jpeg');
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  /* Starts shifted down (stars visible, earth down below) */
+  transform: translateY(300px);
+  opacity: 0.85;
+  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.5s ease-out;
+  will-change: transform;
+
+  &.earthVisible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 6, 17, 0.25) 0%,
+    rgba(3, 6, 17, 0.2) 40%,
+    rgba(3, 6, 17, 0.5) 100%
+  );
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+}
+
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #ffffff;
+    margin-bottom: 24px;
+
+    @media (max-width: 768px) {
+      font-size: 26px;
+    }
+  }
+
+  .bigStat {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1;
+    color: #ffffff;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+
+    @media (max-width: 768px) {
+      font-size: 48px;
+    }
+  }
+
+  .caption {
+    font-size: 16px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+}
+
+.statCol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-left: 48px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+
+  @media (max-width: 992px) {
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 32px;
+  }
+}
+
+.statItem {
+  .num {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 10px;
+
+    @media (max-width: 768px) {
+      font-size: 38px;
+    }
+  }
+
+  .label {
+    font-size: 15px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    max-width: 240px;
+
+    @media (max-width: 992px) {
+      max-width: none;
+    }
+  }
+}

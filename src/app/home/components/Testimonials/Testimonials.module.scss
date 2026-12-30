@@ -1,0 +1,356 @@
+.testimonialsSection {
+  position: relative;
+  padding: 40px 0 80px;
+  background: #ffffff;
+  overflow: hidden;
+
+  @media (max-width: 992px) {
+    padding: 50px 16px 70px;
+  }
+}
+
+.container {
+  max-width: 1920px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Desktop Stage: Vector background + 100% exact coordinates from Group 1171278238.svg */
+.desktopStage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+
+  @media (max-width: 992px) {
+    display: none;
+  }
+}
+
+.stageRelative {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.stageSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Avatar positioned exactly at cx=49.19%, cy=27.90%, width=9.27% (r=89px in 1920x749) */
+.avatarPositioner {
+  position: absolute;
+  left: 49.19%;
+  top: 27.9%;
+  transform: translate(-50%, -50%);
+  width: 9.27%;
+  aspect-ratio: 1;
+  pointer-events: auto;
+}
+
+.avatarCircle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.25);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Avatar swapping animation when a new person is selected */
+.avatarNext {
+  animation: avatarSwapNext 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.avatarPrev {
+  animation: avatarSwapPrev 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes avatarSwapNext {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) rotate(10deg);
+  }
+  65% {
+    transform: scale(1.08) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes avatarSwapPrev {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) rotate(-10deg);
+  }
+  65% {
+    transform: scale(1.08) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Quote positioned exactly at top=43.79%, width=26.13% (502px in 1920x749) centered at 49.26% */
+.quotePositioner {
+  position: absolute;
+  top: 43.79%;
+  left: 49.26%;
+  transform: translateX(-50%);
+  width: 26.13%;
+  max-width: 502px;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.quoteText {
+  font-size: clamp(12px, 0.88cqw, 17px);
+  line-height: 1.68;
+  color: #777777;
+  font-weight: 400;
+  letter-spacing: -0.15px;
+  margin: 0;
+}
+
+/* Author Name positioned exactly at top=68.76%, centered at 49.30% */
+.namePositioner {
+  position: absolute;
+  top: 68.76%;
+  left: 49.3%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.authorName {
+  font-size: clamp(16px, 1.15cqw, 22px);
+  font-weight: 700;
+  color: #132427;
+  letter-spacing: -0.2px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Author Role positioned exactly at top=74.23%, centered at 49.26% */
+.rolePositioner {
+  position: absolute;
+  top: 74.23%;
+  left: 49.26%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.authorRole {
+  font-size: clamp(12px, 0.78cqw, 15px);
+  font-weight: 500;
+  color: #424242;
+  white-space: nowrap;
+}
+
+/* Text transitions */
+.textNext {
+  animation: textNext 0.4s ease-out forwards;
+}
+
+.textPrev {
+  animation: textPrev 0.4s ease-out forwards;
+}
+
+@keyframes textNext {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(-50% + 25px));
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes textPrev {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(-50% - 25px));
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+.navBtn {
+  position: absolute;
+  top: 85.45%;
+  transform: translate(-50%, -50%);
+  width: 3.125%;
+  min-width: 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFA750 0%, #EB7C0D 55%, #EC6738 80%, #E00094 100%);
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 18px rgba(235, 124, 13, 0.45);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  z-index: 10;
+  pointer-events: auto;
+
+  &:hover {
+    transform: translate(-50%, -50%) scale(1.12);
+    box-shadow: 0 8px 26px rgba(235, 124, 13, 0.6);
+  }
+
+  &:active {
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+
+  &.prevBtn {
+    left: 46.46%;
+  }
+
+  &.nextBtn {
+    left: 51.93%;
+  }
+}
+
+.prevArrowImg {
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+  display: block;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+.nextArrowImg {
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+/* Dedicated mobile & tablet view (< 992px) */
+.mobileView {
+  display: none;
+
+  @media (max-width: 992px) {
+    display: block;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+}
+
+.headingWrapper {
+  margin-bottom: 36px;
+
+  .heading {
+    font-size: 34px;
+    font-weight: 800;
+    color: #1e293b;
+
+    @media (max-width: 576px) {
+      font-size: 26px;
+    }
+  }
+}
+
+.mobileCard {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 36px 24px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatarCircleMobile {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+  background: #ffffff;
+}
+
+.mobileText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.quoteTextMobile {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #777777;
+  margin-bottom: 18px;
+}
+
+.authorNameMobile {
+  font-size: 20px;
+  font-weight: 800;
+  color: #132427;
+  margin-bottom: 2px;
+}
+
+.authorRoleMobile {
+  font-size: 14px;
+  color: #424242;
+  font-weight: 500;
+}
+
+.mobileNav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navBtnMobile {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF760F 0%, #FE7304 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(254, 115, 4, 0.35);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 18px rgba(254, 115, 4, 0.45);
+  }
+}

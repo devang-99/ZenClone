@@ -1,0 +1,90 @@
+:root {
+  --primary-orange: #f7941d;
+  --primary-orange-hover: #e8820c;
+  --primary-orange-light: rgba(247, 148, 29, 0.1);
+  --primary-gradient: linear-gradient(135deg, #ff9b26 0%, #f7941d 100%);
+  --secondary-purple: #9747ff;
+  --purple-gradient: linear-gradient(135deg, #af66ff 0%, #7e22ce 100%);
+  --text-dark: #111827;
+  --text-heading: #1e293b;
+  --text-body: #4b5563;
+  --text-muted: #6b7280;
+  --bg-page: #ffffff;
+  --bg-soft: #fffaf4;
+  --bg-dark: #090d1a;
+  --border-light: #f1f5f9;
+  --border-card: #e5e7eb;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.08);
+  --shadow-orange: 0 8px 20px rgba(247, 148, 29, 0.3);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  --container-width: 1240px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-body);
+  background-color: var(--bg-page);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.accent-underline {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 100%;
+    height: 10px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 162 10' fill='none' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop stop-color='%23EB7C0D'/%3E%3Cstop offset='0.94' stop-color='%23FFA750'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M1.5 7.5C46.85 2.91 115.11 2.32 160.59 4.65' stroke='url(%23g)' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center bottom;
+    pointer-events: none;
+
+    @media (max-width: 768px) {
+      bottom: -6px;
+      height: 8px;
+    }
+  }
+}

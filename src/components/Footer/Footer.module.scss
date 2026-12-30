@@ -1,0 +1,257 @@
+.footerContainer {
+  background: #111216;
+  color: #d1d5db;
+  position: relative;
+  font-size: 14px;
+}
+
+.topRibbon {
+  background: linear-gradient(180deg, #2b2d33 0%, #1e1f24 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 24px 20px;
+  text-align: center;
+
+  p {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    font-weight: 400;
+
+    @media (max-width: 768px) {
+      font-size: 14px;
+    }
+  }
+}
+
+.mainContent {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 60px 24px 40px;
+  display: grid;
+  grid-template-columns: 280px 1fr 180px 280px;
+  gap: 40px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  .logoWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .logoImg {
+    width: 220px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .logoText {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #f7941d;
+  }
+}
+
+.servicesConsultingCol {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.sectionGroup {
+  .sectionTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 14px;
+    position: relative;
+    display: inline-block;
+  }
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 20px;
+
+  @media (max-width: 992px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.consultingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 20px;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.linkList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  li {
+    font-size: 13px;
+    color: #9ca3af;
+    transition: color 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+      color: #f7941d;
+    }
+  }
+}
+
+.quickLinksCol {
+  .sectionTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 14px;
+  }
+}
+
+.interactiveCol {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.subscribeSection {
+  .sectionTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 14px;
+  }
+
+  .form {
+    display: flex;
+    background: #ffffff;
+    border-radius: 9999px;
+    padding: 3px 3px 3px 16px;
+    align-items: center;
+
+    input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      color: #1f2937;
+      background: transparent;
+
+      &::placeholder {
+        color: #9ca3af;
+      }
+    }
+
+    button {
+      background: #f7941d;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      transition: background 0.2s;
+
+      &:hover {
+        background: #e07e0a;
+      }
+    }
+  }
+}
+
+.followSection {
+  .sectionTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 14px;
+  }
+
+  .socialIcons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    .socialBtn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 18px;
+      transition: transform 0.2s, opacity 0.2s;
+
+      &:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+      }
+
+      &.facebook {
+        background: #1877f2;
+      }
+      &.instagram {
+        background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+      }
+      &.x {
+        background: #ffffff;
+        color: #000000;
+      }
+      &.youtube {
+        background: #ff0000;
+      }
+      &.skype {
+        background: #00aff0;
+      }
+      &.linkedin {
+        background: #0a66c2;
+      }
+    }
+  }
+}
+
+.bottomBar {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px 24px;
+  text-align: center;
+  font-size: 13px;
+  color: #9ca3af;
+}

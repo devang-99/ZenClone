@@ -1,0 +1,250 @@
+.processSection {
+  padding: 50px 24px 65px;
+  background: #ffffff;
+  overflow: hidden;
+  position: relative;
+
+  @media (max-width: 768px) {
+    padding: 40px 16px 50px;
+  }
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.headingWrapper {
+  display: none;
+  text-align: center;
+  margin-bottom: 50px;
+
+  @media (max-width: 868px) {
+    display: block;
+    margin-bottom: 36px;
+  }
+}
+
+.heading {
+  font-size: 38px;
+  font-weight: 800;
+  color: #1e293b;
+  display: inline-block;
+
+  @media (max-width: 768px) {
+    font-size: 28px;
+  }
+}
+
+/* Scaled-down Desktop Diagram */
+.desktopDiagram {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  max-width: 1050px;
+  width: 100%;
+
+  @media (max-width: 868px) {
+    display: none;
+  }
+}
+
+/* Diagram wrapper holding the 5 animated SVG layers */
+.diagramWrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1100 / 941;
+  display: block;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.4s ease;
+
+  &:hover {
+    transform: translateY(-3px) scale(1.01);
+    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.06));
+  }
+}
+
+/* Base style for each quadrant and center SVG layer */
+.part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Center Hand, Arc Wheel and Title */
+.centerPart {
+  transform: scale(0.85);
+  opacity: 0;
+  transition:
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s ease-out;
+}
+
+/* Top-Left Section: Translates from top-left diagonal */
+.topLeftPart {
+  transform: translate(-90px, -90px);
+  opacity: 0;
+  transition:
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s ease-out;
+}
+
+/* Top-Right Section: Translates from top-right diagonal */
+.topRightPart {
+  transform: translate(90px, -90px);
+  opacity: 0;
+  transition:
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s ease-out;
+}
+
+/* Bottom-Left Section: Translates from bottom-left diagonal */
+.bottomLeftPart {
+  transform: translate(-90px, 90px);
+  opacity: 0;
+  transition:
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s ease-out;
+}
+
+/* Bottom-Right Section: Translates from bottom-right diagonal */
+.bottomRightPart {
+  transform: translate(90px, 90px);
+  opacity: 0;
+  transition:
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s ease-out;
+}
+
+/* When scrolled into view: assemble into exact positions */
+.inView {
+  .centerPart {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .topLeftPart,
+  .topRightPart,
+  .bottomLeftPart,
+  .bottomRightPart {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+/* Mobile / Tablet Step Cards */
+.mobileCards {
+  display: none;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+
+  @media (max-width: 868px) {
+    display: flex;
+  }
+}
+
+.timelineConnector {
+  position: absolute;
+  top: 40px;
+  bottom: 40px;
+  left: 64px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    #f97316 0%,
+    #0ea5e9 33%,
+    #a855f7 66%,
+    #22c55e 100%
+  );
+  opacity: 0.3;
+  z-index: 0;
+
+  @media (max-width: 540px) {
+    display: none;
+  }
+}
+
+.stepCard {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px 28px;
+  border: 1px solid #f1f5f9;
+  border-left: 4px solid var(--step-color, #f7941d);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateX(4px) translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    .stepImgWrapper {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  @media (max-width: 540px) {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .stepImgWrapper {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #f8fafc;
+    border: 2px solid #f1f5f9;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    position: relative;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    .stepNum {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--step-color, #94a3b8);
+    }
+  }
+
+  .stepContent {
+    flex: 1;
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.55;
+    }
+  }
+}
